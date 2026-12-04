@@ -65,7 +65,7 @@ Rules:
 
 | Type | Content |
 |---|---|
-| `GlucoseReading` | `time: UtcTime`, `value: Option<MgDl>` (`u16` mg/dL, see [Glucose](06-data-model.md#glucose)), `trend: Option<Trend>`, `rate`, `quality` flags (`WARMUP`, `EXPIRED`, `IMPLAUSIBLE`, `DEVICE_FLAGGED`, `SENSOR_FAILED`), `sequence`, `historical`, `raw` |
+| `GlucoseReading` | `time: UtcTime`, `value: Option<MgDl>` (`u16` mg/dL, see [Glucose](06-data-model.md#glucose)), `trend: Option<Trend>`, `rate`, `quality` flags (`WARMUP`, `EXPIRED`, `IMPLAUSIBLE`, `DEVICE_FLAGGED`, `SENSOR_FAILED`, `BELOW_RANGE`, `ABOVE_RANGE`; a reading below or above the range its sensor reports as a number has no `value` and one of the last two), `sequence`, `historical`, `raw` |
 | `SensorState` | `WarmingUp { until }`, `Active { expires }`, `Expired`, `Failed(code)`, `SignalLost { since }`, `Unknown`. There is no state for a temporary sensor issue yet ([Q18](14-open-questions.md#q18-a-recoverable-sensor-state-in-cgm-shared)) |
 | `Calibration` | Value, time, accepted or not |
 | Commands | `Status`, `Pair`, `Unpair`, `ReadReadings { after }`, `StartSensor`, `StopSensor`, `Calibrate`, `Stop` |
